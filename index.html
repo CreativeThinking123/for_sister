@@ -75,7 +75,6 @@ animation:scan 2s linear infinite;
 #main{
 display:none;
 height:100vh;
-display:flex;
 flex-direction:column;
 justify-content:center;
 align-items:center;
@@ -129,7 +128,7 @@ box-shadow:0 0 15px rgba(255,255,255,0.3);
 <div id="main">
 
 <div id="quote" class="quote">
-SISTER, the universe feels brighter because you exist.
+Ratnaja, the universe feels brighter because you exist.
 </div>
 
 <div class="icon">✨ Tap anywhere</div>
@@ -137,7 +136,7 @@ SISTER, the universe feels brighter because you exist.
 <img id="bouquet" class="bouquet">
 
 <audio id="music">
-<source src="https://raw.githubusercontent.com/CreativeThinking123/foryou/main/women.mp3">
+<source src="https://raw.githubusercontent.com/CreativeThinking123/foryou/main/women.mp3" type="audio/mpeg">
 </audio>
 
 </div>
@@ -193,7 +192,7 @@ requestAnimationFrame(animate);
 
 animate();
 
-/* reset page */
+/* initial screen */
 
 window.onload=function(){
 
@@ -203,13 +202,13 @@ document.getElementById("scanner").style.display="none";
 
 }
 
-/* unlock */
+/* unlock logic */
 
 function unlock(){
 
-let ans=document.getElementById("answer").value.toLowerCase();
+let ans=document.getElementById("answer").value.trim().toLowerCase();
 
-if(ans==="Ratnaja"){
+if(ans==="ratnaja"){
 
 document.getElementById("lock").style.display="none";
 document.getElementById("scanner").style.display="block";
@@ -231,33 +230,53 @@ alert("Wrong answer 🙂");
 
 }
 
-/* quotes + images */
+/* quotes */
 
 const quotes=[
 
-"Ratnaja, the world becomes brighter because of women like you who carry kindness, courage, and strength in their hearts. Happy Women's Day.",
+"Ratnaja, the world becomes brighter because of women like you who carry kindness and strength in their hearts.",
 
-"Happy Women's Day, SISTER. Your courage, compassion, and strength make the world a more beautiful place for everyone.",
+"Happy Women's Day Ratnaja. Your courage and kindness inspire everyone around you.",
 
-"Ratnaja, your kindness and courage inspire everyone around you.",
+"Sister Ratnaja, your smile has the power to light up the darkest days.",
 
-"Happy Women's Day, Ratnaja. Today is a celebration of wonderful people like you.",
+"Having a sister like you is one of the greatest blessings in life.",
 
-"Happy Womens Day MY dear SISTER"
+"Ratnaja, your strength and compassion make the world a better place.",
+
+"Happy Women's Day to my wonderful sister Ratnaja.",
+
+"A sister like you makes life more beautiful and meaningful.",
+
+"Ratnaja, today we celebrate the amazing woman you are."
 
 ];
 
+/* images */
+
 const images=[
 
-"https://raw.githubusercontent.com/CreativeThinking123/FOR_RENU/main/r1.jpeg",
-"https://raw.githubusercontent.com/CreativeThinking123/FOR_RENU/main/r2.jpeg",
-"https://raw.githubusercontent.com/CreativeThinking123/FOR_RENU/main/r3.jpeg",
-"https://raw.githubusercontent.com/CreativeThinking123/FOR_RENU/main/r4.jpeg",
-"https://raw.githubusercontent.com/CreativeThinking123/FOR_RENU/main/r5.jpeg"
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v1.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v2.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v3.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v4.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v5.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v6.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v7.jpeg",
+
+"https://raw.githubusercontent.com/CreativeThinking123/for_sister/main/v8.jpeg"
 
 ];
 
 let index=0;
+
+/* click to change quote + image */
 
 document.addEventListener("click",function(){
 
@@ -266,6 +285,7 @@ if(document.getElementById("main").style.display==="flex"){
 document.getElementById("quote").innerText=quotes[index];
 
 let img=document.getElementById("bouquet");
+
 img.src=images[index];
 img.style.display="block";
 
